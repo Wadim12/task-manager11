@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Менеджер задач{% endblock %}
+
+{% block content %}
+<div class="jumbotron">
+  <h1 class="display-4">Менеджер задач</h1>
+  <p class="lead">Создавайте задачи, назначайте сроки и приоритеты и отмечайте выполненное.
+    У каждого пользователя — только свои задачи.</p>
+  <hr class="my-4">
+  {% if user.is_authenticated %}
+    <a class="btn btn-primary btn-lg" href="{% url 'tasks:task_list' %}">Перейти к моим задачам</a>
+  {% else %}
+    <a class="btn btn-primary btn-lg mb-2" href="{% url 'users:register' %}">Зарегистрироваться</a>
+    <a class="btn btn-outline-secondary btn-lg mb-2" href="{% url 'users:login' %}">Войти</a>
+  {% endif %}
+</div>
+{% endblock %}
